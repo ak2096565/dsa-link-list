@@ -40,6 +40,8 @@ struct Node* CreateNode(int n){
     }
     return head;
 }
+// insertion at begining 
+
 struct Node* InsertAtBeginig(struct Node* head, int value){
     struct Node* newNode=SingleNode(value);
     newNode->next=head;
@@ -47,8 +49,33 @@ struct Node* InsertAtBeginig(struct Node* head, int value){
     return head;
 }
 
-// For Printing Link_list
+//insertion  at end
 
+struct Node* InsertAtEnd(struct Node* head, int value){
+    struct Node* temp=head;
+    struct Node* newNode=SingleNode(value);
+    while(temp->next!=NULL){
+        temp=temp->next;
+    }
+    temp->next=newNode;
+    return head;
+    
+}
+//  insertion at sepcific position
+struct Node* InsertAtSpecPosition(struct Node* head, int value,int position){
+    struct Node*temp=head;
+    struct Node*newNode=SingleNode(value);
+    for(int i=1;i<position-1;i++){
+        temp=temp->next;
+    }
+    newNode->next=temp->next;
+    temp->next=newNode;
+    return head;
+
+}
+
+
+// For Printing Link_list
 
 void printLinkedList(struct Node* head){
     struct Node *curr;
@@ -69,12 +96,10 @@ int main(){
     scanf("%d",&n);
     struct Node* Root=CreateNode(n);
     printLinkedList(Root);
-    struct Node* b=InsertAtBeginig(Root,20);
+    struct Node* b=InsertAtEnd(Root, 60);
     printf("\n");
     printLinkedList(b);
-
-
-    
-    
+    struct Node* c=InsertAtSpecPosition(Root,23,3);
+    printLinkedList(Root);
 
 }
