@@ -5,13 +5,26 @@ struct Node{
     int data;
     struct Node* next;
 };
+
+
+//Creating Single  Node 
+
+struct Node* SingleNode(int value){
+    struct Node* newNode=malloc(sizeof(struct Node));
+    newNode->data=value;
+    newNode->next=NULL;
+    return newNode;
+
+}
+//Creating Full Link-List
+
 struct Node* CreateNode(int n){
     struct Node* head=NULL;
     struct Node*temp=NULL;
 
     for(int i=0;i<n;i++){
         struct Node* newNode=malloc(sizeof(struct Node));
-        printf("enter the node data");
+        printf("enter the node data : ");
         scanf("%d",&newNode->data);
         newNode->next=NULL;
         if(head==NULL){
@@ -27,6 +40,14 @@ struct Node* CreateNode(int n){
     }
     return head;
 }
+struct Node* InsertAtBeginig(struct Node* head, int value){
+    struct Node* newNode=SingleNode(value);
+    newNode->next=head;
+    head=newNode;
+    return head;
+}
+
+// For Printing Link_list
 
 
 void printLinkedList(struct Node* head){
@@ -40,12 +61,19 @@ void printLinkedList(struct Node* head){
     printf("NULL");
 
 }
+
+
 int main(){
     int n;
-    printf("enter the number of Nodes");
+    printf("enter the number of Nodes : ");
     scanf("%d",&n);
     struct Node* Root=CreateNode(n);
     printLinkedList(Root);
+    struct Node* b=InsertAtBeginig(Root,20);
+    printf("\n");
+    printLinkedList(b);
+
+
     
     
 
