@@ -42,7 +42,8 @@ struct Node* CreateNode(int n){
 }
 // insertion at begining 
 
-struct Node* InsertAtBeginig(struct Node* head, int value){
+struct Node* InsertAtBeginig(struct Node* head,int value){
+   
     struct Node* newNode=SingleNode(value);
     newNode->next=head;
     head=newNode;
@@ -51,7 +52,7 @@ struct Node* InsertAtBeginig(struct Node* head, int value){
 
 //insertion  at end
 
-struct Node* InsertAtEnd(struct Node* head, int value){
+struct Node* InsertAtEnd(struct Node* head,int value){
     struct Node* temp=head;
     struct Node* newNode=SingleNode(value);
     while(temp->next!=NULL){
@@ -62,17 +63,82 @@ struct Node* InsertAtEnd(struct Node* head, int value){
     
 }
 //  insertion at sepcific position
-struct Node* InsertAtSpecPosition(struct Node* head, int value,int position){
+struct Node* InsertAtSpecPosition(struct Node* head){
     struct Node*temp=head;
-    struct Node*newNode=SingleNode(value);
-    for(int i=1;i<position-1;i++){
+    int value;
+    int position;
+    printf("\nenter the value you have to insert : ");
+    scanf("%d",&value);
+    printf("\nenter the position you want to insert : ");
+    scanf("%d",&position);
+    if(position==1){
+        head=InsertAtBeginig(head,value);
+        return head;
+    }
+    for(int i=1;i<position-1 && temp->next!=NULL;i++){
         temp=temp->next;
     }
+    if(temp->next==NULL){
+        head=InsertAtEnd(head,value);
+        return head;
+    }
+    struct Node*newNode=SingleNode(value);
     newNode->next=temp->next;
     temp->next=newNode;
     return head;
 
 }
+//Deletion of node from begining 
+
+struct Node* DeleteFromBeg(struct Node* head){
+    struct Node*temp=head;
+    head=head->next;
+    free(temp);
+    return head;
+}
+//Deletion of Node form ending
+
+struct Node* DeleteFromEnd(struct Node* head){
+    if(head==NULL){
+        return head;
+    }
+    struct Node* curr=head;
+    struct Node* temp;
+    while(curr->next->next!=NULL){
+        curr=curr->next;    
+    }
+    temp=curr->next;
+    curr->next=NULL;
+    free(temp);
+    return head;
+
+}
+// Deletion of node form Specific position
+
+struct Node* DeletionFromSpecific(struct Node* head){
+    struct Node* curr=head;
+    struct Node*temp;
+    int n;
+    printf("\nenter the position of node you want to delete : ");
+    scanf("%d",&n);
+    if(n==1){
+        head=DeleteFromBeg(head);
+        return head;
+    }
+    if(curr->next->next==NULL){
+        head=DeleteFromEnd(head);
+        return head;
+    }
+    for(int i=1;i<n-1;i++){
+        curr=curr->next;
+    }
+    temp=curr->next;
+    curr->next=temp->next;
+    free(temp);
+    return head;
+}
+
+
 
 
 // For Printing Link_list
@@ -96,10 +162,8 @@ int main(){
     scanf("%d",&n);
     struct Node* Root=CreateNode(n);
     printLinkedList(Root);
-    struct Node* b=InsertAtEnd(Root, 60);
-    printf("\n");
-    printLinkedList(b);
-    struct Node* c=InsertAtSpecPosition(Root,23,3);
+    Root=InsertAtSpecPosition(Root);
     printLinkedList(Root);
-
+    Root=DeletionFromSpecific(Root);
+    printLinkedList(Root);
 }
